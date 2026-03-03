@@ -3,11 +3,10 @@ services:
     container_name: django_ctr
     build: .
     ports:
-      - "8001:8000"
+      - "8000:8000"
     depends_on:
       - db
-    volumes:
-      - Django_volume:/app   # named volume
+    
 
   db:
     image: mysql:5.7
@@ -17,7 +16,3 @@ services:
       MYSQL_ROOT_PASSWORD: root
     ports:
       - "3306:3306"
-
-volumes:
-  Django_volume:
-    external: true   # reuse the pre-created volume
